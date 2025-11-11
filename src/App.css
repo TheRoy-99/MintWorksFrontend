@@ -1,0 +1,767 @@
+/* ============================================
+   MINT WORKS - APP STYLES (ORIGINAL COLORS)
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2d5016 0%, #1a3a0a 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+code {
+    font-family: 'Courier New', monospace;
+}
+
+/* ============================================
+   LAYOUT PRINCIPAL
+   ============================================ */
+
+.app-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #2d5016 0%, #1a3a0a 100%);
+    padding: 20px;
+    gap: 20px;
+}
+
+/* ============================================
+   MODAL DE REGLAS
+   ============================================ */
+
+.rules-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease-out;
+    padding: 20px;
+}
+
+.rules-content {
+    background: linear-gradient(135deg, #f5f1e8 0%, #fffbf0 100%);
+    border: 3px solid #d4a574;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.4s ease-out;
+}
+
+.rules-content h2 {
+    color: #2d5016;
+    font-size: 28px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.rules-content p {
+    color: #3d3d3d;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.rules-content ul {
+    list-style: none;
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.rules-content li {
+    color: #3d3d3d;
+    margin: 10px 0;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 20px;
+}
+
+.rules-content li:before {
+    content: "🌿";
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+}
+
+.rules-content .btn {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #7fb069 0%, #5d8c4a 100%);
+    color: white;
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
+.rules-content .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(127, 176, 105, 0.4);
+}
+
+/* ============================================
+   TOP ROW (MERCADO + LOCACIONES)
+   ============================================ */
+
+.top-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.left-top,
+.right-top {
+    background: linear-gradient(135deg, #f5f1e8 0%, #fffbf0 100%);
+    border: 3px solid #d4a574;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.left-top h3,
+.right-top h3 {
+    color: #2d5016;
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* ============================================
+   PLAN CARDS CONTAINER
+   ============================================ */
+
+.plan-cards-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px;
+    border-radius: 12px;
+    background: #f5f1e8;
+}
+
+.plan-card {
+    flex: 0 0 auto;
+    width: 160px;
+    padding: 15px;
+    background: linear-gradient(135deg, #f9f6f0 0%, #efe8e0 100%);
+    border: 2px solid #c9a876;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.plan-card:hover {
+    transform: translateY(-8px);
+    border-color: #2d5016;
+    box-shadow: 0 12px 24px rgba(45, 80, 22, 0.3);
+    background: linear-gradient(135deg, #fff9f0 0%, #f5f0e8 100%);
+}
+
+.card-header {
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #2d5016;
+    word-wrap: break-word;
+}
+
+.card-info {
+    font-size: 11px;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.label {
+    font-weight: 600;
+    color: #2d5016;
+}
+
+.card-price {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.coin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.card-status {
+    display: inline-block;
+    background: linear-gradient(135deg, #7fb069 0%, #5d8c4a 100%);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.card-stars {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.card-comment {
+    font-size: 10px;
+    color: #777;
+    font-style: italic;
+}
+
+/* ============================================
+   LOCATION CARDS CONTAINER
+   ============================================ */
+
+.location-cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+    background: #f5f1e8;
+    border-radius: 12px;
+}
+
+.location-card {
+    background: linear-gradient(135deg, #f9f6f0 0%, #efe8e0 100%);
+    border: 2px solid #c9a876;
+    border-radius: 12px;
+    padding: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    border-color: #2d5016;
+    box-shadow: 0 8px 20px rgba(45, 80, 22, 0.25);
+    background: linear-gradient(135deg, #fff9f0 0%, #f5f0e8 100%);
+}
+
+.location-content {
+    margin-bottom: 12px;
+}
+
+.location-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2d5016;
+    margin-bottom: 5px;
+}
+
+.location-description {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.location-circles {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #7fb069;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    background: white;
+    color: #7fb069;
+}
+
+.circle.active {
+    background: linear-gradient(135deg, #7fb069 0%, #5d8c4a 100%);
+    color: white;
+}
+
+.circle.inactive {
+    background: white;
+    color: #7fb069;
+}
+
+.circle:hover {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   PLAYERS SECTION
+   ============================================ */
+
+.players-section {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 1400px;
+}
+
+.player-container {
+    background: linear-gradient(135deg, #f5f1e8 0%, #fffbf0 100%);
+    border: 3px solid #c9a876;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.player-container.current-player {
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    background: linear-gradient(135deg, #fffef0 0%, #fff9f0 100%);
+    transform: scale(1.05);
+}
+
+.player-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+    border-bottom: 2px solid #d4a574;
+    padding-bottom: 12px;
+}
+
+.player-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2d5016;
+}
+
+.player-name.first-player {
+    color: #ffd700;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.player-stars {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2d5016;
+    text-align: right;
+}
+
+.player-money {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    color: #ffa500;
+    font-size: 16px;
+    text-align: right;
+}
+
+/* ============================================
+   FOOTER & BUTTONS
+   ============================================ */
+
+.game-footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.footer-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    width: 100%;
+}
+
+.btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-pass {
+    background: linear-gradient(135deg, #6b9f5f 0%, #4a7c39 100%);
+    color: white;
+    border: 2px solid #2d5016;
+}
+
+.btn-maintenance {
+    background: linear-gradient(135deg, #7fb069 0%, #5d8c4a 100%);
+    color: white;
+    border: 2px solid #2d5016;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #d4a574 0%, #c49560 100%);
+    color: #2d5016;
+    border: 2px solid #2d5016;
+    font-weight: 700;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+.loading-spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #f5f1e8 0%, #fffbf0 100%);
+    padding: 30px 50px;
+    border-radius: 15px;
+    border: 2px solid #d4a574;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    font-size: 18px;
+    font-weight: bold;
+    color: #2d5016;
+    z-index: 2000;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (1024px)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .top-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .player-container.current-player {
+        transform: scale(1.02);
+    }
+
+    .location-cards-container {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-card {
+        width: 140px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE LANDSCAPE (768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .app-layout {
+        padding: 15px;
+        gap: 15px;
+        padding-bottom: 150px;
+    }
+
+    .top-row {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .left-top,
+    .right-top {
+        padding: 15px;
+    }
+
+    .players-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .player-container.current-player {
+        transform: scale(1);
+    }
+
+    .plan-card {
+        width: 130px;
+        padding: 12px;
+    }
+
+    .rules-content {
+        padding: 25px;
+        max-height: 80vh;
+    }
+
+    .rules-content h2 {
+        font-size: 22px;
+    }
+
+    .footer-buttons {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        gap: 10px;
+        flex-direction: column;
+        max-width: none;
+        z-index: 100;
+        background: linear-gradient(135deg, #f5f1e8 0%, #fffbf0 100%);
+        padding: 10px;
+        border-radius: 10px;
+        border: 2px solid #d4a574;
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn {
+        min-width: 100%;
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    .location-cards-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .plan-cards-container {
+        gap: 10px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE PORTRAIT (480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+    .app-layout {
+        padding: 10px;
+        gap: 10px;
+        padding-bottom: 140px;
+    }
+
+    .top-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .left-top,
+    .right-top {
+        padding: 12px;
+    }
+
+    .left-top h3,
+    .right-top h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .players-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .player-container {
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .player-header {
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .player-name {
+        font-size: 13px;
+    }
+
+    .player-stars {
+        font-size: 14px;
+    }
+
+    .player-money {
+        font-size: 13px;
+    }
+
+    .plan-card {
+        width: 110px;
+        padding: 10px;
+    }
+
+    .card-title {
+        font-size: 11px;
+    }
+
+    .card-info {
+        font-size: 10px;
+    }
+
+    .card-stars {
+        font-size: 12px;
+    }
+
+    .location-card {
+        padding: 12px;
+    }
+
+    .location-title {
+        font-size: 12px;
+    }
+
+    .location-description {
+        font-size: 11px;
+    }
+
+    .circle {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+    }
+
+    .rules-content {
+        padding: 20px;
+        max-height: 75vh;
+    }
+
+    .rules-content h2 {
+        font-size: 18px;
+    }
+
+    .rules-content p,
+    .rules-content li {
+        font-size: 13px;
+    }
+
+    .footer-buttons {
+        bottom: 5px;
+        left: 5px;
+        right: 5px;
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(127, 176, 105, 0.5);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(127, 176, 105, 0.8);
+}
